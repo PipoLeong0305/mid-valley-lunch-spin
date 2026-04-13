@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7eddd;
+  --foreground: #24120d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Avenir Next", "Segoe UI", sans-serif;
+  --font-mono: "SFMono-Regular", "Consolas", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 12%, rgba(255, 177, 138, 0.58), transparent 30%),
+    radial-gradient(circle at 86% 20%, rgba(255, 223, 138, 0.44), transparent 28%),
+    radial-gradient(circle at 80% 82%, rgba(89, 187, 164, 0.22), transparent 22%),
+    linear-gradient(160deg, #fff8ee 0%, #f5e5ca 54%, #ecd6b2 100%);
+  color: var(--foreground);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(72, 45, 35, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(72, 45, 35, 0.04) 1px, transparent 1px);
+  background-size: 26px 26px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.26), transparent 72%);
+  z-index: -1;
+}
+
+::selection {
+  background: rgba(242, 109, 74, 0.22);
+}
+
+.panel-surface {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(255, 250, 243, 0.62));
+  border: 1px solid rgba(66, 36, 26, 0.08);
+  box-shadow:
+    0 24px 80px rgba(83, 50, 36, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(18px);
+}
